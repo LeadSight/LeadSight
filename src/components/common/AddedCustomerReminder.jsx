@@ -216,7 +216,7 @@ const AddedCustomerReminder = () => {
             </div>
 
             <div className="text-xs text-gray-500 mt-2">
-              Access customer details by searching their name in the Promotions menu or Dashboard.
+              Access customer details by searching their name in the table of Promotions menu or Dashboard.
             </div>
             
             {/* Buttons */}
