@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const EXPIRY_MS = 1000 * 60 * 10; // 25 minutes
+const EXPIRY_MS = 1000 * 60 * 5; // 5 minutes
 
 const AddedCustomerReminder = () => {
   const [entries, setEntries] = useState([]);
