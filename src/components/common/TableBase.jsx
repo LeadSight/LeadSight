@@ -73,9 +73,7 @@ const TableBase = ({
   }
 
   return (
-    <div className="w-full relative pl-20">
-      {/* Add left padding to make space for "New" badges */}
-      
+    <div className="w-full">
       {/* 
         Horizontal scroll wrapper with shadow indicators
         - Always allow horizontal scroll on small/medium screens (< 1024px)
@@ -124,25 +122,26 @@ const TableBase = ({
                   <React.Fragment key={row[rowKey] ?? i}>
                     <tr
                       onClick={() => onRowClick && onRowClick(row)}
-                      className={`border-b border-gray-100 hover:bg-purple-50 transition-colors relative ${
+                      className={`border-b border-gray-100 hover:bg-purple-50 transition-colors ${
                         onRowClick ? "cursor-pointer" : ""
-                      }`}
+                      } ${isRecent ? "relative" : ""}`}
                     >
-                      {/* Badge "New" positioned absolutely outside table, aligned with row */}
+                      {/* Badge New - positioned absolutely outside the table */}
                       {isRecent && (
-                        <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full pr-2">
-                          <span className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-purple-600 text-white text-sm font-bold shadow-lg whitespace-nowrap">
+                        <div 
+                          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10"
+                          style={{ marginLeft: '-8px' }}
+                        >
+                          <span className="inline-flex items-center justify-center px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-bold shadow-md whitespace-nowrap">
                             New
                           </span>
                         </div>
                       )}
                       
-                      {columns.map((col, colIndex) => (
+                      {columns.map((col) => (
                         <td
                           key={col.key}
-                          className={`px-4 py-4 text-sm align-middle ${
-                            fit ? "text-sm" : ""
-                          } ${col.cellClassName ?? ""}`}
+                          className={`px-4 py-4 text-sm align-middle ${fit ? "text-sm" : ""} ${col.cellClassName ?? ""}`}
                           title={col.render ? undefined : row[col.key]}
                         >
                           {col.render ? col.render(row) : row[col.key] ?? "-"}
