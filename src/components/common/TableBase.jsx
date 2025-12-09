@@ -73,7 +73,9 @@ const TableBase = ({
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full relative pl-20">
+      {/* Add left padding to make space for "New" badges */}
+      
       {/* 
         Horizontal scroll wrapper with shadow indicators
         - Always allow horizontal scroll on small/medium screens (< 1024px)
@@ -117,48 +119,33 @@ const TableBase = ({
             ) : (
               sortedData.map((row, i) => {
                 const isRecent = isRecentRow(row);
-                // Count how many recent rows appear before this one
-                let recentIndex = 0;
-                if (isRecent) {
-                  for (let j = 0; j < i; j++) {
-                    if (isRecentRow(sortedData[j])) {
-                      recentIndex++;
-                    }
-                  }
-                }
                 
                 return (
                   <React.Fragment key={row[rowKey] ?? i}>
                     <tr
                       onClick={() => onRowClick && onRowClick(row)}
-                      className={`border-b border-gray-100 hover:bg-purple-50 transition-colors ${
+                      className={`border-b border-gray-100 hover:bg-purple-50 transition-colors relative ${
                         onRowClick ? "cursor-pointer" : ""
                       }`}
                     >
+                      {/* Badge "New" positioned absolutely outside table, aligned with row */}
+                      {isRecent && (
+                        <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full pr-2">
+                          <span className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-purple-600 text-white text-sm font-bold shadow-lg whitespace-nowrap">
+                            New
+                          </span>
+                        </div>
+                      )}
+                      
                       {columns.map((col, colIndex) => (
                         <td
                           key={col.key}
                           className={`px-4 py-4 text-sm align-middle ${
-                            colIndex === 0 && isRecent ? "relative" : ""
-                          } ${fit ? "text-sm" : ""} ${col.cellClassName ?? ""}`}
+                            fit ? "text-sm" : ""
+                          } ${col.cellClassName ?? ""}`}
                           title={col.render ? undefined : row[col.key]}
                         >
-                          {colIndex === 0 && isRecent ? (
-                            <div className="flex items-center gap-2">
-                              {/* Badge positioned inline for better mobile compatibility */}
-                              <span 
-                                className="inline-flex items-center justify-center px-2 py-1 rounded-full bg-purple-500 text-white text-xs font-bold shadow-md border border-white whitespace-nowrap"
-                              >
-                                New
-                              </span>
-                              {/* Actual cell content */}
-                              <span className="flex-1 min-w-0">
-                                {col.render ? col.render(row) : row[col.key] ?? "-"}
-                              </span>
-                            </div>
-                          ) : (
-                            col.render ? col.render(row) : row[col.key] ?? "-"
-                          )}
+                          {col.render ? col.render(row) : row[col.key] ?? "-"}
                         </td>
                       ))}
                     </tr>
