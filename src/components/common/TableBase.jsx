@@ -73,7 +73,32 @@ const TableBase = ({
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full relative">
+      {/* Badge container - positioned relative to outer div */}
+      {sortedData.map((row, i) => {
+        const isRecent = isRecentRow(row);
+        if (!isRecent) return null;
+        
+        // Calculate approximate position based on row index
+        // Header height ~44px, each row ~56px
+        const topPosition = 44 + (i * 56) + 28; // 28px to center vertically in row
+        
+        return (
+          <div
+            key={`badge-${row[rowKey] ?? i}`}
+            className="absolute left-0 z-20 pointer-events-none"
+            style={{ 
+              top: `${topPosition}px`,
+              transform: 'translateY(-50%)'
+            }}
+          >
+            <span className="inline-flex items-center justify-center px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-bold shadow-lg whitespace-nowrap">
+              New
+            </span>
+          </div>
+        );
+      })}
+      
       {/* 
         Horizontal scroll wrapper with shadow indicators
         - Always allow horizontal scroll on small/medium screens (< 1024px)
@@ -124,20 +149,8 @@ const TableBase = ({
                       onClick={() => onRowClick && onRowClick(row)}
                       className={`border-b border-gray-100 hover:bg-purple-50 transition-colors ${
                         onRowClick ? "cursor-pointer" : ""
-                      } ${isRecent ? "relative" : ""}`}
+                      }`}
                     >
-                      {/* Badge New - positioned absolutely outside the table */}
-                      {isRecent && (
-                        <div 
-                          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10"
-                          style={{ marginLeft: '-8px' }}
-                        >
-                          <span className="inline-flex items-center justify-center px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-bold shadow-md whitespace-nowrap">
-                            New
-                          </span>
-                        </div>
-                      )}
-                      
                       {columns.map((col) => (
                         <td
                           key={col.key}
