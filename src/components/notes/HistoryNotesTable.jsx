@@ -103,7 +103,7 @@ const HistoryNotesTable = ({ initialPageSize = 10 }) => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Cari nasabah yang telah dipromosi (nama atau ID)..."
+                  placeholder="Search for customers who have been promoted (by name or ID)"
                   className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                 />
                 {searchQuery && (
