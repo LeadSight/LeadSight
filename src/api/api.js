@@ -335,103 +335,21 @@ async function updateCustomerProbability(token, { id, probability }) {
   return { error: false };
 }
 
-// ✅ IMPROVED: Fungsi dengan retry mechanism dan better error handling
-async function getCustomerInsight(token, customer, retryCount = 0) {
-  const MAX_RETRIES = 2;
-  const RETRY_DELAY = 1500; // 1.5 detik
+async function getCustomerInsight(token, customer) {  
+  const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(customer),
+  });
 
-  try {
-    // Add timeout to prevent hanging requests
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+  const responseJson = await response.json();
 
-    const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
-      method: 'POST',
-      headers: { 
-        'Content-Type': 'application/json',
-        'Cache-Control': 'no-cache', // Prevent caching issues
-      },
-      body: JSON.stringify(customer),
-      signal: controller.signal,
-    });
-
-    clearTimeout(timeoutId);
-
-    // Handle different error status codes
-    if (!response.ok) {
-      const errorText = await response.text();
-      let errorData;
-      
-      try {
-        errorData = JSON.parse(errorText);
-      } catch {
-        errorData = { message: errorText || `HTTP ${response.status}` };
-      }
-
-      console.error('API error response:', {
-        status: response.status,
-        statusText: response.statusText,
-        data: errorData
-      });
-
-      // ✅ IMPROVED: Retry logic untuk error 500 dan 502
-      if ((response.status === 500 || response.status === 502) && retryCount < MAX_RETRIES) {
-        console.log(`Retrying request (attempt ${retryCount + 1}/${MAX_RETRIES})...`);
-        
-        // Wait before retry with exponential backoff
-        await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * (retryCount + 1)));
-        
-        return getCustomerInsight(token, customer, retryCount + 1);
-      }
-
-      return { 
-        error: true, 
-        message: errorData.message || `Server error (${response.status})`,
-        statusCode: response.status,
-        details: errorData,
-        shouldRefresh: response.status === 500 // Flag untuk UI
-      };
-    }
-
-    const responseJson = await response.json();
-
-    if (responseJson.status !== 'success') {
-      console.error('API error:', responseJson);
-      return { 
-        error: true, 
-        message: responseJson.message || 'Failed to generate insight',
-        details: responseJson 
-      };
-    }
-
-    return { error: false, data: responseJson.data };
-
-  } catch (err) {
-    console.error('Request failed:', err);
-
-    // Handle AbortError (timeout)
-    if (err.name === 'AbortError') {
-      return { 
-        error: true, 
-        message: 'Request timeout - server took too long to respond',
-        shouldRetry: true 
-      };
-    }
-
-    // ✅ IMPROVED: Retry untuk network errors
-    if (retryCount < MAX_RETRIES && err.message.includes('fetch')) {
-      console.log(`Network error, retrying (attempt ${retryCount + 1}/${MAX_RETRIES})...`);
-      await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
-      return getCustomerInsight(token, customer, retryCount + 1);
-    }
-
-    return { 
-      error: true, 
-      message: err.message || 'Network error occurred',
-      details: err,
-      shouldRetry: retryCount < MAX_RETRIES
-    };
+  if (responseJson.status !== 'success') {
+    console.error('API error:', responseJson);
+    return { error: true };
   }
+
+  return { error: false, data: responseJson.data };
 }
 
 export {
