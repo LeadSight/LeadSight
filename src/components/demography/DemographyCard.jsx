@@ -189,23 +189,13 @@ const DemographyCard = ({ customer, displayMode = 'promotion' }) => {
                 {loadingInsight ? (
                   <p className="text-sm text-gray-700">Loading insights...</p>
                 ) : insight?.trim()?.length > 0 ? (
-                  <div>
-                    <p className="text-sm text-gray-700 whitespace-pre-wrap wrap-break-word">{insight.trim()}</p>
-                    <button
-                      onClick={generateInsight}
-                      className="mt-2 bg-purple-600 text-white px-3 py-1 rounded text-xs font-semibold hover:bg-purple-700"
-                      disabled={loadingInsight}
-                    >
-                      {loadingInsight ? 'Regenerating...' : 'Regenerate'}
-                    </button>
-                  </div>
+                  <p className="text-sm text-gray-700 whitespace-pre-wrap wrap-break-word">{insight.trim()}</p>
                 ) : (
                   <div className="flex items-center justify-center gap-2">
                     <span className="text-sm text-gray-700">No insight generated. Press</span>
                     <button
                       onClick={generateInsight}
                       className="bg-purple-600 text-white px-3 py-1 rounded text-xs font-semibold hover:bg-purple-700"
-                      disabled={loadingInsight}
                     >
                       Generate
                     </button>
@@ -238,23 +228,13 @@ const DemographyCard = ({ customer, displayMode = 'promotion' }) => {
               {loadingInsight ? (
                 <p className="text-sm text-gray-700">Loading insights...</p>
               ) : insight?.trim()?.length > 0 ? (
-                <div>
-                  <p className="text-sm text-gray-700 text-left whitespace-pre-wrap wrap-break-word max-h-20 overflow-hidden">{insight.trim()}</p>
-                  <button
-                    onClick={generateInsight}
-                    className="mt-2 bg-purple-600 text-white px-3 py-1 rounded text-xs font-semibold hover:bg-purple-700"
-                    disabled={loadingInsight}
-                  >
-                    {loadingInsight ? 'Regenerating...' : 'Regenerate'}
-                  </button>
-                </div>
+                <p className="text-sm text-gray-700 text-left whitespace-pre-wrap wrap-break-word max-h-20 overflow-hidden">{insight.trim()}</p>
               ) : (
                 <div className="flex items-center justify-center gap-2">
                   <span className="text-sm text-gray-700">No insight generated. Press</span>
                   <button
                     onClick={generateInsight}
                     className="bg-purple-600 text-white px-3 py-1 rounded text-xs font-semibold hover:bg-purple-700"
-                    disabled={loadingInsight}
                   >
                     Generate
                   </button>
