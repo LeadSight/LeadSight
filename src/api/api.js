@@ -336,25 +336,20 @@ async function updateCustomerProbability(token, { id, probability }) {
 }
 
 async function getCustomerInsight(token, customer) {  
-  try {
-    const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(customer),
-    });
+  const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(customer),
+  });
 
-    const responseJson = await response.json();
+  const responseJson = await response.json();
 
-    if (responseJson.status === 'success') {
-      return { error: false, data: responseJson.data };
-    }
-
+  if (responseJson.status !== 'success') {
     console.error('API error:', responseJson);
     return { error: true };
-  } catch (err) {
-    console.error('Fetch error:', err);
-    return { error: true };
   }
+
+  return { error: false, data: responseJson.data };
 }
 
 export {
