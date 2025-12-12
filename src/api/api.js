@@ -335,35 +335,26 @@ async function updateCustomerProbability(token, { id, probability }) {
   return { error: false };
 }
 
-async function getCustomerInsight(token, customer, retries = 3) {  
-  for (let attempt = 1; attempt <= retries; attempt++) {
-    try {
-      const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(customer),
-      });
+async function getCustomerInsight(token, customer) {  
+  try {
+    const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(customer),
+    });
 
-      const responseJson = await response.json();
+    const responseJson = await response.json();
 
-      if (responseJson.status === 'success') {
-        return { error: false, data: responseJson.data };
-      }
-
-      // If not success, log and retry if attempts left
-      console.error(`API error on attempt ${attempt}:`, responseJson);
-      if (attempt < retries) {
-        await new Promise(resolve => setTimeout(resolve, 1000 * attempt)); // Exponential backoff
-      }
-    } catch (err) {
-      console.error(`Fetch error on attempt ${attempt}:`, err);
-      if (attempt < retries) {
-        await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
-      }
+    if (responseJson.status === 'success') {
+      return { error: false, data: responseJson.data };
     }
-  }
 
-  return { error: true };
+    console.error('API error:', responseJson);
+    return { error: true };
+  } catch (err) {
+    console.error('Fetch error:', err);
+    return { error: true };
+  }
 }
 
 export {
