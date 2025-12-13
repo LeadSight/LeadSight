@@ -206,7 +206,7 @@ const DashboardContainer = () => {
           <div className="w-full md:w-1/2 bg-gradient-to-br from-[#bd76f6] to-[#7c3aed] rounded-2xl p-6 shadow-lg text-white relative overflow-hidden flex flex-col justify-between">
             <h3 className="text-sm font-medium text-white z-10">Cust. Segmentation Distribution</h3>
             <div className="flex-1 flex flex-row items-center justify-center gap-8 relative z-10 pl-2">
-              <div className="scale-110 shrink-0">
+              <div className="shrink-0">
                 <SegmentationChart data={segmentationData} selectedName={selectedSegmentationName} />
               </div>
               <div className="flex flex-col gap-4">
@@ -226,7 +226,7 @@ const DashboardContainer = () => {
           <div className="w-full md:w-1/2 bg-white rounded-2xl p-6 shadow-sm flex flex-col justify-between border border-gray-100 overflow-hidden">
             <h3 className="text-sm font-medium text-gray-700">Campaign Rate Distribution</h3>
             <div className="flex-1 flex flex-row items-center justify-center gap-8">
-              <div className="scale-110 shrink-0"><CampaignChart data={campaignData} selectedName={selectedCampaignName} /></div>
+              <div className="shrink-0"><CampaignChart data={campaignData} selectedName={selectedCampaignName} /></div>
               <div className="flex flex-col gap-4">{
                 (() => {
                   const total = campaignData.reduce((s, d) => s + d.value, 0);
