@@ -141,6 +141,7 @@ const TableBase = ({
               </tr>
             ) : (
               sortedData.map((row, i) => {
+                const isRecent = isRecentRow(row);
                 
                 return (
                   <React.Fragment key={row[rowKey] ?? i}>

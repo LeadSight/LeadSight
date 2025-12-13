@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 
 // Components
 import ExpandedRowContent from '../../components/common/ExpandedRowContent';
@@ -67,21 +67,6 @@ const DashboardContainer = () => {
 
   const [showFilterPanel, setShowFilterPanel] = useState(false);
 
-  // Reset search and filters when component mounts (page change)
-  useEffect(() => {
-    setSearchTerm('');
-    setFilterState({
-      rank: null,
-      probabilityRanges: [],
-      categories: [],
-      ageRanges: [],
-      balanceSort: null,
-      hasDeposit: null,
-      hasLoan: null
-    });
-    setPage(1);
-  }, [setPage]);
-
   // Fetch customers when search, filters, page, or pageSize change
   useEffect(() => {
     fetchCustomers(searchTerm, filterState);
@@ -110,6 +95,7 @@ const DashboardContainer = () => {
     };
 
     setFilterState(newFilters);
+    setFilters(newFilters);
     setPage(1);
 
     const isReset =
@@ -311,7 +297,7 @@ const DashboardContainer = () => {
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-visible pt-4">
             <div className="flex justify-between items-center px-4 mb-2 gap-4">
               <div className="w-full">
-                <SearchBar value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }} placeholder="Search by customer name or ID..." />
+                <SearchBar value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setSearch(e.target.value); setPage(1); }} placeholder="Search by customer name or ID..." />
               </div>
               <button onClick={() => setShowFilterPanel(true)} className="px-6 py-3 bg-purple-600 text-white rounded-lg text-sm hover:bg-purple-700 transition shadow-md font-medium">Filter</button>
             </div>
