@@ -34,6 +34,7 @@ const CustomerEntryContainer = () => {
   const [form, setForm] = useState(defaultForm);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  const [predictedScore, setPredictedScore] = useState(null);
   const [errors, setErrors] = useState({});
   const [showInfoModal, setShowInfoModal] = useState(false);
   // no local reminder UI here; global AddedCustomerReminder component will display reminders
@@ -180,6 +181,7 @@ const CustomerEntryContainer = () => {
       const prob = Number(predicted.predicted ?? 0);
       payload.probability = prob;
       // expose predicted score to UI
+      setPredictedScore(Math.round(prob));
 
       // Save to backend if token available
       if (token) {
@@ -190,6 +192,9 @@ const CustomerEntryContainer = () => {
           } else {
             setMessage('Saved successfully.');
             // ensure score is shown immediately below the message
+            if (predicted?.predicted != null) {
+              setPredictedScore(Math.round(Number(predicted.predicted)));
+            }
 
             // Persist a recent-added marker so the global reminder and table badge can show.
             console.debug('addCustomer response:', res?.data);
@@ -530,6 +535,11 @@ const CustomerEntryContainer = () => {
           <div className="md:col-span-2 flex items-center justify-between mt-4">
             <div className="text-sm text-gray-500">
               <div>{message}</div>
+              {predictedScore !== null && (
+                <div className="mt-1 text-purple-600 font-medium">
+                  Predicted Score: {predictedScore}%
+                </div>
+              )}
             </div>
 
             <div className="flex gap-2">

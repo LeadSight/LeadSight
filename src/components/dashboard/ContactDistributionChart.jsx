@@ -27,11 +27,6 @@ export function ContactDistributionChart() {
 
   // Use backend monthly promotion trends - show total contacted and subscribed per month
   const monthly = distData?.promotionTrends?.monthly || [];
-
-  if (!monthly || monthly.length === 0) {
-    return <div className="h-[250px] w-full bg-gray-100 animate-pulse rounded"></div>;
-  }
-
   const data = monthly.map((m) => ({
     name: String(m.month).charAt(0).toUpperCase() + String(m.month).slice(1),
     contacted: m.total_contacted || 0,

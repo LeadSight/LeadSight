@@ -1,5 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
+
+const chartConfig = {
+  completed: { label: "Completed", color: "#a855f7" },
+  remaining: { label: "Remaining", color: "#64748b" },
+};
 
 // Custom tooltip to prevent overlap - positioned to the left
 const CustomTooltip = ({ active, payload }) => {
@@ -75,24 +81,26 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
       </div>
 
       <div className="relative">
-        <ResponsiveContainer width="100%" height={280} minWidth={0} minHeight={0}>
-          <PieChart>
-            <Pie
-              data={filteredData.length > 0 ? filteredData : chartData}
-              cx="50%"
-              cy="50%"
+        <ChartContainer config={chartConfig} className="h-[250px] w-full">
+          <ResponsiveContainer width="100%" height={280}>
+            <PieChart>
+              <Pie
+                data={filteredData.length > 0 ? filteredData : chartData}
+                cx="50%"
+                cy="50%"
                 innerRadius={60}
                 outerRadius={100}
                 paddingAngle={2}
                 dataKey="value"
               >
-                {filteredData.map((entry, index) => (
+                {(filteredData.length > 0 ? filteredData : chartData).map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.fill} />
                 ))}
               </Pie>
-              <CustomTooltip />
+              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
             </PieChart>
           </ResponsiveContainer>
+        </ChartContainer>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <div className="text-3xl font-bold text-purple-500">{performancePercentage}%</div>

@@ -26,12 +26,8 @@ export function ContactDurationChart() {
   
   const { distData } = useDashboard();
   
-  if (!distData?.contactDuration || distData.contactDuration.length === 0) {
-    return <div className="h-[250px] w-full bg-gray-100 animate-pulse rounded"></div>;
-  }
-
   const data = Object.values(
-    distData.contactDuration.reduce((acc, { duration_bucket, contact_type, avg_duration }) => {
+    distData?.contactDuration.reduce((acc, { duration_bucket, contact_type, avg_duration }) => {
       if (!acc[duration_bucket]) acc[duration_bucket] = { name: duration_bucket, cellular: 0, telephone: 0 };
 
       if (contact_type === "cellular") acc[duration_bucket].cellular = avg_duration;

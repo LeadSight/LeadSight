@@ -25,10 +25,6 @@ export function CreditStatusChart() {
   };
   const { distData } = useDashboard();
 
-  if (!distData?.creditStatusDistribution || distData.creditStatusDistribution.length === 0) {
-    return <div className="h-[300px] w-full bg-gray-100 animate-pulse rounded"></div>;
-  }
-
   return (
     <ChartContainer config={chartConfig} className="h-[300px] w-full">
       <BarChart accessibilityLayer data={distData?.creditStatusDistribution || []} barGap={5} margin={{ top: 30, bottom: 10 }}>
