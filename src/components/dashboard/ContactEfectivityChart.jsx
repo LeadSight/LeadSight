@@ -30,6 +30,10 @@ export function ContactEfectivityChart() {
     }
   };
 
+  if (!distData?.contactEffectivity || distData.contactEffectivity.length === 0) {
+    return <div className="h-[250px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
+
   // distData.contactEffectivity contains entries grouped by contact + poutcome
   // we'll transform this into per-contact totals for success/failure/other
   const raw = distData?.contactEffectivity || [];
