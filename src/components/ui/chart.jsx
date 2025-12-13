@@ -20,7 +20,7 @@ function ChartContainer({ id, className, children, config, ...props }) {
         {...props}
       >
         <Style id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>
+        <RechartsPrimitive.ResponsiveContainer minWidth={0} minHeight={0}>
           {children}
         </RechartsPrimitive.ResponsiveContainer>
       </div>

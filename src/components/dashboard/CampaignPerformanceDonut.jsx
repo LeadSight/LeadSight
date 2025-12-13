@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { PieChart, Pie, Cell } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
 
 const chartConfig = {
@@ -82,8 +82,7 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
 
       <div className="relative">
         <ChartContainer config={chartConfig} className="h-[250px] w-full">
-          <ResponsiveContainer width="100%" height={280}>
-            <PieChart>
+          <PieChart>
               <Pie
                 data={filteredData.length > 0 ? filteredData : chartData}
                 cx="50%"
@@ -99,7 +98,6 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
               </Pie>
               <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
             </PieChart>
-          </ResponsiveContainer>
         </ChartContainer>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
