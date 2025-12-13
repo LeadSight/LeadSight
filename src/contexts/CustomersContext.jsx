@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect, useCallback } from "react";
+import { createContext, useState, useCallback } from "react";
 import { getCustomers, updateCustomerProbability, calculateProbability } from "../api/api";
 import { useAuth } from "../hooks/useAuth";
 
@@ -9,8 +9,6 @@ export function CustomersProvider({ children }) {
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState({});
 
   // Response data
   const [customers, setCustomers] = useState([]);
@@ -91,7 +89,7 @@ export function CustomersProvider({ children }) {
     [token, page, pageSize]
   );
   
-  const fetchCustomers = useCallback(async () => {
+  const fetchCustomers = useCallback(async (searchParam = "", filtersParam = {}) => {
     if (!token) return;
 
     setIsLoading(true);
@@ -102,8 +100,8 @@ export function CustomersProvider({ children }) {
         {
           page,
           pageSize,
-          search,
-          filters
+          search: searchParam,
+          filters: filtersParam
         }
       );
 
@@ -120,11 +118,9 @@ export function CustomersProvider({ children }) {
     } finally {
       setIsLoading(false);
     }
-  }, [token, page, pageSize, search, filters, processCustomersProbabilities]);
+  }, [token, page, pageSize, processCustomersProbabilities]);
 
-  useEffect(() => {
-    fetchCustomers();
-  }, [fetchCustomers]);
+  // Removed useEffect to let components handle fetching
 
   return (
     <CustomersContext.Provider
@@ -137,8 +133,7 @@ export function CustomersProvider({ children }) {
         totalItems,
         setPage,
         setPageSize,
-        setFilters,
-        setSearch,
+        fetchCustomers,
         refreshCustomers: fetchCustomers
       }}
     >

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SearchBar from './SearchBar';
 import FilterButton from '../filter/FilterButton';
 import FilterPanel from '../filter/FilterPanel';
@@ -20,8 +20,7 @@ const CustomerTableContainer = () => {
     totalItems,
     setPage,
     setPageSize,
-    setFilters,
-    setSearch
+    fetchCustomers
   } = useCustomers();
 
   const [showFilterPanel, setShowFilterPanel] = useState(false);
@@ -38,12 +37,31 @@ const CustomerTableContainer = () => {
     hasLoan: null
   });
 
+  // Reset search and filters when component mounts (page change)
+  useEffect(() => {
+    setSearchTerm('');
+    setFilterState({
+      rank: null,
+      probabilityRanges: [],
+      categories: [],
+      ageRanges: [],
+      balanceSort: null,
+      hasDeposit: null,
+      hasLoan: null
+    });
+    setPage(1);
+  }, [setPage]);
+
+  // Fetch customers when search, filters, page, or pageSize change
+  useEffect(() => {
+    fetchCustomers(searchTerm, filterState);
+  }, [fetchCustomers, searchTerm, filterState, page, pageSize]);
+
   const noteManager = useNoteManager();
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
     setSearchTerm(value);
-    setSearch(value);
     setPage(1);
   };
 
@@ -59,7 +77,6 @@ const CustomerTableContainer = () => {
     };
 
     setFilterState(newFilters);
-    setFilters(newFilters); // server-side filtering
     setPage(1);
 
     const isReset =
