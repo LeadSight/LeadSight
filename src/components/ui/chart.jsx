@@ -2,6 +2,7 @@ import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 import { cn } from "../../lib/utils";
 
+// Format: { theme: string }
 const FormatContext = React.createContext(null);
 
 function ChartContainer({ id, className, children, config, ...props }) {
@@ -19,8 +20,9 @@ function ChartContainer({ id, className, children, config, ...props }) {
         {...props}
       >
         <Style id={chartId} config={config} />
-        {/* REMOVED ResponsiveContainer - let charts handle sizing themselves */}
-        {children}
+        <RechartsPrimitive.ResponsiveContainer>
+          {children}
+        </RechartsPrimitive.ResponsiveContainer>
       </div>
     </FormatContext.Provider>
   );
@@ -223,6 +225,7 @@ const ChartLegendContent = React.forwardRef(
           const key = `${nameKey || item.dataKey || item.value}`;
           const itemConfig = getPayloadConfigFromPayload(config, item, key);
 
+          // whether this legend item is active according to caller
           const isActive = !activeKeys || activeKeys.length === 0 || activeKeys.includes(key);
 
           return (
@@ -256,6 +259,7 @@ const ChartLegendContent = React.forwardRef(
 );
 ChartLegendContent.displayName = "ChartLegendContent";
 
+// Helper function
 function getPayloadConfigFromPayload(config, payload, key) {
   if (typeof payload !== "object" || payload === null) {
     return undefined;
