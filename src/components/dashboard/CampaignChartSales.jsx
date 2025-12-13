@@ -38,7 +38,7 @@ const CampaignChartSales = ({ data }) => {
       <div className="flex-1 flex flex-col px-4 pt-4 pb-4">
         {/* Chart Container */}
         <div className="flex-1 min-h-0">
-          <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
+          <ResponsiveContainer width="100%" height="100%">
             {isWeekly ? (
               <LineChart data={formattedData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#374151" vertical={false} />
