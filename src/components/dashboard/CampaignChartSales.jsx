@@ -32,9 +32,9 @@ const CampaignChartSales = ({ data }) => {
   const isWeekly = viewMode === 'weekly'
 
   return (
-    <div className="w-full flex flex-col" style={{ height: '400px' }}>
-      {/* Chart Container with fixed height */}
-      <div style={{ height: '300px', width: '100%' }}>
+    <div className="w-full flex flex-col">
+      {/* Chart Container - langsung pakai ResponsiveContainer tanpa wrapper berlebih */}
+      <div className="w-full" style={{ height: '280px' }}>
         <ResponsiveContainer width="100%" height="100%">
           {isWeekly ? (
             <LineChart data={formattedData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
@@ -113,7 +113,7 @@ const CampaignChartSales = ({ data }) => {
       </div>
 
       {/* Legend - fixed position below chart */}
-      <div className="flex items-center justify-center gap-8 pt-6">
+      <div className="flex items-center justify-center gap-8 py-6">
         <button
           onClick={() => setViewMode('weekly')}
           className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition"
