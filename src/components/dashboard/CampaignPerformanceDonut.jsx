@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { PieChart, Pie, Cell } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
 
 const chartConfig = {
@@ -7,24 +7,9 @@ const chartConfig = {
   remaining: { label: "Remaining", color: "#64748b" },
 };
 
-// Custom tooltip to prevent overlap - positioned to the left
-const CustomTooltip = ({ active, payload }) => {
-  if (!active || !payload || payload.length === 0) return null;
-
-  const data = payload[0];
-  return (
-    <div className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white shadow-lg z-50 pointer-events-none">
-      <p className="font-semibold">{data.name}</p>
-      <p className="text-slate-300">{data.value}</p>
-    </div>
-  );
-};
-
 export const CampaignPerformanceDonut = ({ data = {} }) => {
-  // Hooks must be called unconditionally at the top of the component
-  const [viewMode, setViewMode] = useState('today'); // 'today' | 'weekly' | 'month'
+  const [viewMode, setViewMode] = useState('today');
 
-  // determine completed based on viewMode. Compute weekly/monthly inside the memo
   const completed = useMemo(() => {
     const weekly = data.weekly || [];
     const monthly = data.monthly || [];
@@ -37,7 +22,6 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
       return weekly.reduce((s, w) => s + (Number(w.count || 0)), 0);
     }
 
-    // today: try to find today's entry by weekday name, fallback to last weekly value
     const todayName = new Date().toLocaleString('en-US', { weekday: 'long' }).toLowerCase();
     const found = weekly.find((w) => (w.day && String(w.day).toLowerCase() === todayName) || (w.name && String(w.name).toLowerCase() === todayName));
     if (found) return Number(found.count || 0);
@@ -80,26 +64,25 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
         </button>
       </div>
 
-      <div className="relative">
-        <ChartContainer config={chartConfig} className="h-[250px] w-full">
-          <ResponsiveContainer width="100%" height={280}>
-            <PieChart>
-              <Pie
-                data={filteredData.length > 0 ? filteredData : chartData}
-                cx="50%"
-                cy="50%"
-                innerRadius={60}
-                outerRadius={100}
-                paddingAngle={2}
-                dataKey="value"
-              >
-                {(filteredData.length > 0 ? filteredData : chartData).map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.fill} />
-                ))}
-              </Pie>
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-            </PieChart>
-          </ResponsiveContainer>
+      <div className="relative w-full" style={{ height: '280px' }}>
+        {/* REMOVED ResponsiveContainer - ChartContainer already has it */}
+        <ChartContainer config={chartConfig} className="w-full h-full">
+          <PieChart>
+            <Pie
+              data={filteredData.length > 0 ? filteredData : chartData}
+              cx="50%"
+              cy="50%"
+              innerRadius={60}
+              outerRadius={100}
+              paddingAngle={2}
+              dataKey="value"
+            >
+              {(filteredData.length > 0 ? filteredData : chartData).map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.fill} />
+              ))}
+            </Pie>
+            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+          </PieChart>
         </ChartContainer>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
