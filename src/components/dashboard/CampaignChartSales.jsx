@@ -33,7 +33,6 @@ const CampaignChartSales = ({ data }) => {
 
   return (
     <div className="w-full flex flex-col">
-      {/* Chart Container - langsung pakai ResponsiveContainer tanpa wrapper berlebih */}
       <div className="w-full" style={{ height: '280px' }}>
         <ResponsiveContainer width="100%" height="100%">
           {isWeekly ? (
@@ -112,7 +111,6 @@ const CampaignChartSales = ({ data }) => {
         </ResponsiveContainer>
       </div>
 
-      {/* Legend - fixed position below chart */}
       <div className="flex items-center justify-center gap-8 py-6">
         <button
           onClick={() => setViewMode('weekly')}

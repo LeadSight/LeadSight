@@ -65,9 +65,8 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
       </div>
 
       <div className="relative w-full" style={{ height: '280px' }}>
-        {/* REMOVED ResponsiveContainer - ChartContainer already has it */}
         <ChartContainer config={chartConfig} className="w-full h-full">
-          <PieChart>
+          <PieChart width={280} height={280}>
             <Pie
               data={filteredData.length > 0 ? filteredData : chartData}
               cx="50%"
