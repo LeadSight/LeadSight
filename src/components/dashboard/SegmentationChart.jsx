@@ -56,7 +56,7 @@ export function SegmentationChart({ data, selectedName = null }) {
         config={chartConfig}
         className="w-[140px] h-[140px] xl:w-[170px] xl:h-[170px]"
       >
-        <PieChart margin={{ top: 20, bottom: 5 }}>
+        <PieChart margin={{ top: 20, bottom: 5 }} minWidth={0} minHeight={0}>
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
           <Pie
             data={chartData}

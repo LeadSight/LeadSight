@@ -55,7 +55,7 @@ export function CampaignChart({ data, selectedName = null }) {
         config={chartConfig}
         className="w-[140px] h-[140px] xl:w-[180px] xl:h-[180px]"
       >
-        <PieChart margin={{ top: 20, bottom: 5 }}>
+        <PieChart margin={{ top: 20, bottom: 5 }} minWidth={0} minHeight={0}>
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
           <Pie
             data={chartData}
