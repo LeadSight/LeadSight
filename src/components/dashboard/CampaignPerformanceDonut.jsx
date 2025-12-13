@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { PieChart, Pie, Cell } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
 
 const chartConfig = {
@@ -66,22 +66,24 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
 
       <div className="relative w-full" style={{ height: '280px' }}>
         <ChartContainer config={chartConfig} className="w-full h-full">
-          <PieChart width={280} height={280}>
-            <Pie
-              data={filteredData.length > 0 ? filteredData : chartData}
-              cx="50%"
-              cy="50%"
-              innerRadius={60}
-              outerRadius={100}
-              paddingAngle={2}
-              dataKey="value"
-            >
-              {(filteredData.length > 0 ? filteredData : chartData).map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.fill} />
-              ))}
-            </Pie>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-          </PieChart>
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={filteredData.length > 0 ? filteredData : chartData}
+                cx="50%"
+                cy="50%"
+                innerRadius={60}
+                outerRadius={100}
+                paddingAngle={2}
+                dataKey="value"
+              >
+                {(filteredData.length > 0 ? filteredData : chartData).map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.fill} />
+                ))}
+              </Pie>
+              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            </PieChart>
+          </ResponsiveContainer>
         </ChartContainer>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
