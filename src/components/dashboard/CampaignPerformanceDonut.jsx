@@ -93,7 +93,7 @@ export const CampaignPerformanceDonut = ({ data = {} }) => {
                 paddingAngle={2}
                 dataKey="value"
               >
-                {(filteredData.length > 0 ? filteredData : chartData).map((entry, index) => (
+                {filteredData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.fill} />
                 ))}
               </Pie>

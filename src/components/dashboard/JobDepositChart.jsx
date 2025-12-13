@@ -13,6 +13,10 @@ const chartConfig = {
 };
 
 export function JobDepositChart({ data }) {
+  if (!data || data.length === 0) {
+    return <div className="h-[300px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
+
   return (
     <ChartContainer config={chartConfig} className="h-[300px] w-full">
       <BarChart accessibilityLayer data={data} margin={{ top: 30, bottom: 5 }}>

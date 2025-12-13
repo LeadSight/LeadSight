@@ -39,6 +39,10 @@ const renderCustomizedLabel = ({
 export function CampaignChart({ data, selectedName = null }) {
   const COLORS = ["#6366f1", "#06b6d4", "#f59e0b", "#64748b"];
 
+  if (!data || data.length === 0) {
+    return <div className="w-[140px] h-[140px] xl:w-[180px] xl:h-[180px] bg-gray-100 animate-pulse rounded-full"></div>;
+  }
+
   const total = data.reduce((s, d) => s + (d?.value || 0), 0);
   const selectedEntry = selectedName ? data.find((d) => d.name === selectedName) : null;
   const showingSelected = Boolean(selectedEntry && total > 0);

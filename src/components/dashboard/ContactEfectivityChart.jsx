@@ -19,6 +19,17 @@ const chartConfig = {
 export function ContactEfectivityChart() {
   const { distData } = useDashboard();
 
+  const allKeys = ["success", "failure", "other"];
+  const [visibleKeys, setVisibleKeys] = useState(allKeys);
+
+  const handleLegendClick = (key) => {
+    if (visibleKeys.length === 1 && visibleKeys[0] === key) {
+      setVisibleKeys(allKeys); // restore all
+    } else {
+      setVisibleKeys([key]);
+    }
+  };
+
   // distData.contactEffectivity contains entries grouped by contact + poutcome
   // we'll transform this into per-contact totals for success/failure/other
   const raw = distData?.contactEffectivity || [];
@@ -36,16 +47,9 @@ export function ContactEfectivityChart() {
 
   const data = Object.values(grouped);
 
-  const allKeys = ["success", "failure", "other"];
-  const [visibleKeys, setVisibleKeys] = useState(allKeys);
-
-  const handleLegendClick = (key) => {
-    if (visibleKeys.length === 1 && visibleKeys[0] === key) {
-      setVisibleKeys(allKeys); // restore all
-    } else {
-      setVisibleKeys([key]);
-    }
-  };
+  if (!data || data.length === 0) {
+    return <div className="h-[250px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
 
   return (
     <ChartContainer config={chartConfig} className="h-[250px] w-full">

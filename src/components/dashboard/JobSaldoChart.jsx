@@ -13,6 +13,10 @@ const chartConfig = {
 };
 
 export function JobSaldoChart({ data }) {
+  if (!data || data.length === 0) {
+    return <div className="h-[600px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
+
   return (
     <ChartContainer config={chartConfig} className="h-[600px] w-full">
       <BarChart

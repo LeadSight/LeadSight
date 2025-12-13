@@ -33,6 +33,10 @@ export function ContactDistributionChart() {
     subscribed: m.subscribed || 0,
   }));
 
+  if (!data || data.length === 0) {
+    return <div className="h-[250px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
+
   return (
     <ChartContainer config={chartConfig} className="h-[250px] w-full">
       <AreaChart accessibilityLayer data={data} margin={{ top: 30, bottom: 5 }}>

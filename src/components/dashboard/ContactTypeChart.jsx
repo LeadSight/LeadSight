@@ -22,6 +22,10 @@ export function ContactTypeChart() {
     jumlah: item.total_contacted || 0,
   }));
 
+  if (!data || data.length === 0) {
+    return <div className="h-[250px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
+
   return (
     <ChartContainer config={chartConfig} className="h-[250px] w-full">
       <BarChart accessibilityLayer data={data} barSize={80} margin={{ top: 30, bottom: 5 }}>

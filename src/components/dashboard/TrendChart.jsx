@@ -57,6 +57,10 @@ export function TrendChart({ data }) {
     setVisibleKeys((prev) => (prev === key ? allKeys.find((k) => k !== key) : key));
   };
 
+  if (!data || (!data.daily?.length && !data.monthly?.length)) {
+    return <div className="h-[350px] w-full bg-gray-100 animate-pulse rounded"></div>;
+  }
+
   return (
     <ChartContainer config={chartConfig} className="h-[350px] w-full">
       <LineChart
