@@ -34,7 +34,7 @@ const CustomerEntryContainer = () => {
   const [form, setForm] = useState(defaultForm);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
-  const [predictedScore, setPredictedScore] = useState(null);
+  const [setPredictedScore] = useState(null);
   const [errors, setErrors] = useState({});
   const [showInfoModal, setShowInfoModal] = useState(false);
   // no local reminder UI here; global AddedCustomerReminder component will display reminders
@@ -535,11 +535,6 @@ const CustomerEntryContainer = () => {
           <div className="md:col-span-2 flex items-center justify-between mt-4">
             <div className="text-sm text-gray-500">
               <div>{message}</div>
-              {predictedScore !== null && (
-                <div className="mt-1 text-purple-600 font-medium">
-                  Predicted Score: {predictedScore}%
-                </div>
-              )}
             </div>
 
             <div className="flex gap-2">
