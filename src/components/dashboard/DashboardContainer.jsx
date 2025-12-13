@@ -47,7 +47,8 @@ const DashboardContainer = () => {
     totalItems,
     setPage,
     setPageSize,
-    fetchCustomers
+    setFilters,
+    setSearch
   } = useCustomers();
 
   const { distData, refreshDashboard, lastFetched } = useDashboard();
@@ -66,11 +67,6 @@ const DashboardContainer = () => {
   });
 
   const [showFilterPanel, setShowFilterPanel] = useState(false);
-
-  // Fetch customers when search, filters, page, or pageSize change
-  useEffect(() => {
-    fetchCustomers(searchTerm, filterState);
-  }, [fetchCustomers, searchTerm, filterState, page, pageSize]);
 
   const {
     showNoteModal,
