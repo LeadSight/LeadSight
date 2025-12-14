@@ -156,20 +156,59 @@ GEMINI_API_KEY=your_google_ai_key
 
 Otak di balik sistem rekomendasi LeadSight.
 
-### 1. Ringkasan Model
-* **Algoritma:** **LightGBM Classifier** (Gradient Boosting).
-* **Dataset:** Bank Marketing Dataset (41.188 data).
-* **Teknik:** SMOTE (Synthetic Minority Over-sampling) untuk mengatasi data imbalance.
 
-### 2. Output Model
-Model ini **tidak** mengeluarkan output berupa teks "Priority". Model hanya mengeluarkan angka probabilitas (misal: `0.78`). Konversi angka ini menjadi label bisnis dilakukan di layer aplikasi/database sesuai ambang batas (threshold) yang ditentukan bisnis (saat ini > 50%).
+### Endpoint Prediksi
 
-### 3. Metrik Performa
-| Metrik | Nilai |
-| :--- | :--- |
-| **Accuracy** | **88.72%** |
-| **Precision (Yes)**| **54.89%** |
-| **Recall (No)** | **95.04%** |
+Setelah server berjalan, Anda dapat melakukan prediksi melalui endpoint API:
+
+```bash
+POST /predict
+```
+
+**Contoh Request Body:**
+```json
+{
+"age": 35,
+"job": "admin.",
+"marital": "married",
+"education": "university.degree",
+"default": "no",
+"housing": "yes",
+"loan": "no",
+"contact": "cellular",
+"month": "may",
+"day_of_week": "mon",
+"duration": 230,
+"campaign": 1,
+"pdays": 999,
+"previous": 0,
+"poutcome": "nonexistent",
+"emp.var.rate": 1.1,
+"cons.price.idx": 93.994,
+"cons.conf.idx": -36.4,
+"euribor3m": 4.857,
+"nr.employed": 5191.0,
+"balance": 2500
+}
+```
+
+---
+
+## 🤖 Model yang Tersedia
+
+1. **Random Forest** (`best_RF_without_duration_model.pkl`)
+   - Akurasi: 87.43%
+   - Precision Global: 86.48%
+   - Recall Global : 87.43%
+   - F1-Score Global: 86.90%
+
+---
+
+## 📊 Dataset
+
+Dataset yang digunakan: `bank+marketing.zip`
+
+Dataset berisi informasi pelanggan bank untuk prediksi keberhasilan kampanye marketing (term deposit subscription).
 
 ---
 
@@ -257,4 +296,4 @@ Rincian pengujian per modul dan fitur:
 **LeadSight Project**
 *Dikembangkan sebagai bagian dari program Asah Digital led by Dicoding in association with Accenture.*
 
-Copyright © 2024 LeadSight Team.
+Copyright © 2025 LeadSight Team.
