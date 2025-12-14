@@ -2,195 +2,20 @@
 
 [![Status: Pengembangan aktif](https://img.shields.io/badge/Status-Pengembangan_Aktif-green)](https://github.com/LeadSight/LeadSight) [![Desain:Figma](https://img.shields.io/badge/Desain-Figma-purple)](https://github.com/LeadSight/UI-UX) [![Frontend:React.js](https://img.shields.io/badge/Frontend-React.js-blue)](https://github.com/LeadSight/Frontend) [![Backend:Express.js](https://img.shields.io/badge/Backend-Express.js-blue)](https://github.com/LeadSight/Backend) [![AI Engine:Python](https://img.shields.io/badge/AI_Engine-Python-blue)](https://github.com/LeadSight/Machine-learning)
 
-**LeadSight** adalah platform website dashboard analitik berbasis AI yang dirancang untuk untuk keperluan internal yang digunakan untuk mengelola data nasabah, memantau aktivitas promosi, dan mendukung proses kampanye secara efisien. Dilengkapi model prediksi machine learning untuk menentukan prioritas target nasabah untuk dilakukan promosi. Dengan dashboard interaktif, manajemen promosi yang terstruktur, serta pencatatan aktivitas sales yang terdokumentasi, aplikasi ini membantu operasional internal menjadi lebih cepat, akurat, dan efektif.
+**LeadSight** adalah platform dashboard analitik berbasis AI yang dirancang untuk merevolusi strategi telemarketing perbankan. Aplikasi ini memprediksi nasabah mana yang memiliki probabilitas tertinggi untuk membuka deposito berjangka, memungkinkan tim sales bekerja lebih cerdas dengan memprioritaskan prospek berkualitas tinggi.
 
 ---
 
 ## 📋 Daftar Isi
-1. [Petunjuk Setup Environment](#-Petunjuk-Setup-Environment)
+1. [Tutorial Penggunaan (User Flow)](#-tutorial-penggunaan-berdasarkan-user-flow)
 2. [Spesifikasi & Arsitektur](#-spesifikasi--arsitektur-proyek)
-3. [Tutorial Penggunaan (User Flow)](#-tutorial-penggunaan-berdasarkan-user-flow)
-4. [Dokumentasi Frontend](#-leadsight--frontend)
-5. [Dokumentasi Backend](#-leadsight--backend)
-6. [Dokumentasi Machine Learning](#-leadsight--machine-learning)
-7. [Instalasi Lokal](#-instalasi--setup-lokal)
+3. [Dokumentasi Frontend](#-leadsight--frontend)
+4. [Dokumentasi Backend](#-leadsight--backend)
+5. [Dokumentasi Machine Learning](#-leadsight--machine-learning)
+6. [Instalasi Lokal](#-instalasi--setup-lokal)
+7. [Instalasi Hasil Deployment BE dan AI](#-instalasi--setup-hasil-deployment-be--ai)
 
 ---
-## 🔧 Petunjuk Setup Environment (Main Projek)
-
-Panduan singkat menyiapkan environment LeadSight dari development hingga deployment. Arsitektur sudah terintegrasi semua service (Backend API, ML Engine, Database), cukup jalankan satu entry point melalui Frontend.
-
----
-
-### Prasyarat Sistem
-
-Sebelum memulai, pastikan komputer Anda memiliki:
-
-#### Software Wajib
-- **Node.js** versi 16.x atau lebih tinggi ([Download](https://nodejs.org/))
-- **NPM** versi 8.x atau lebih tinggi (biasanya sudah termasuk dengan Node.js)
-- **Git** untuk version control ([Download](https://git-scm.com/))
-- **Browser Modern** (Chrome, Firefox, Edge) dengan DevTools
-
----
-
-### Struktur Proyek Utama (Langsung dijalankan tanpa konfigurasi database dan 
-
-LeadSight menggunakan struktur **monorepo terintegrasi**, sehingga proses setup cukup dilakukan melalui sisi Frontend (FE) karena seluruh environment backend dan AI yang dibutuhkan telah di dideploymen dan terkonfigurasi di dalamnya.
-```
-
-**Catatan:** Backend Express.js, ML API Python, dan koneksi Database sudah diimplementasikan di dalam struktur Frontend dan akan berjalan otomatis saat development server dijalankan.
-
----
-
-### Instalasi & Setup Main Repository (LeadSight Repo)
-
-#### Step 1: Clone Repository
-
-```bash
-git clone https://github.com/LeadSight/LeadSight.git
-cd LeadSight
-```
-
-#### Step 2: Install Dependencies
-
-```bash
-npm install
-```
-
-#### Step 3: Environment Variables
-
-Buat file `.env` di root folder proyek:
-
-```env
-NODE_ENV=development
-FRONTEND_URL=http://localhost:5173
-
-BASE_URL=http://localhost:5000
-ML_URL=http://localhost:8000
-
-ACCESS_TOKEN_KEY=your_access_token_secret
-REFRESH_TOKEN_KEY=your_refresh_token_secret
-
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-GEMINI_API_KEY=your-gemini-api-key
-```
-
-**Penjelasan Konfigurasi:**
-
-| Variable | Nilai Default | Deskripsi |
-|:---------|:--------------|:----------|
-| `BASE_URL` | `http://localhost:5000` | URL Backend API (internal) |
-| `ML_URL` | `http://localhost:8000` | URL Machine Learning Engine (internal) |
-| `HOST` | `localhost` | Host aplikasi |
-| `NODE_ENV` | `development` | Environment mode (development/production) |
-| `PORT` | `5173` | Port Frontend (Vite default) |
-| `FRONTEND_URL` | `http://localhost:5173` | URL Frontend untuk CORS |
-| `ACCESS_TOKEN_AGE` | `3600` | Durasi access token (detik) = 1 jam |
-| `REFRESH_TOKEN_AGE` | `604800` | Durasi refresh token (detik) = 7 hari |
-
----
-
-### ▶️ Menjalankan Aplikasi
-
-#### Development Mode
-
-Setelah instalasi dan konfigurasi selesai, jalankan:
-
-```bash
-npm run dev
-```
-
-**Proses yang terjadi di background:**
-1. ✅ Vite development server dimulai
-2. ✅ Backend API (Express.js) diinisialisasi di corss terverifikasi
-3. ✅ ML Engine (Python/LightGBM) dimuat
-4. ✅ Koneksi ke Supabase database diverifikasi
-5. ✅ Gemini AI client diinisialisasi
-
-**Expected Output:**
-```
-  VITE v5.0.0  ready in 850 ms
-
-  ➜  Local:   http://localhost:5173/
-```
-
-### Troubleshooting
-
-#### Masalah Umum & Solusi
-
-| Error | Penyebab | Solusi |
-|:------|:---------|:-------|
-| `Module not found` | Dependencies belum terinstall | Jalankan `npm install` ulang |
-| `VITE_SUPABASE_URL is not defined` | File `.env` tidak terbaca | Pastikan file `.env` ada di root folder, restart dev server |
-| `Failed to load customers` | Koneksi database gagal | Cek `VITE_SUPABASE_URL` dan keys, verifikasi internet |
-| `Gemini API Error` | API key salah/expired | Generate API key baru di Google AI Studio |
-| `Port 5173 already in use` | Port dipakai aplikasi lain | Tutup aplikasi lain atau ubah port di `vite.config.js` |
-| `Database schema error` | Tabel belum dibuat | Import ulang `schema.sql` via Supabase SQL Editor |
-| Grafik tidak muncul | JavaScript error | Buka Console (F12), lihat error detail |
-| Login gagal terus | Password salah / user belum ada | Cek database table `users`, atau gunakan kredensial demo |
-
-#### Command Debugging
-
-Jika ada error, coba langkah berikut:
-
-```bash
-# 1. Clear cache dan reinstall
-rm -rf node_modules package-lock.json
-npm install
-
-# 2. Clear Vite cache
-rm -rf node_modules/.vite
-
-# 3. Restart dengan verbose logging
-npm run dev -- --debug
-
-# 4. Check environment variables
-npm run env:check
-```
-
-### 📦 Build & Deployment
-
-#### Build Aplikasi
-
-```bash
-npm run build
-```
-
-#### Preview Build
-
-```bash
-npm run preview
-```
-Akses: http://localhost:4173
-
-#### Deploy ke Production
-
-LeadSight siap di-deploy ke berbagai platform:
-
-**Vercel (Recommended):**
-```bash
-npm i -g vercel
-vercel --prod
-```
-
----
-## 🏗 Spesifikasi & Arsitektur Proyek
-
-LeadSight menggunakan arsitektur modern yang memisahkan tanggung jawab antara antarmuka, logika bisnis, data, dan kecerdasan buatan.
-
-### Diagram Logika Prioritas (PENTING)
-
-Sistem menggunakan alur hibrida antara ML dan Database untuk menentukan prioritas nasabah:
-
-1.  **Analisis ML:** Data nasabah dikirim ke Machine Learning. ML hanya mengembalikan **Skor Probabilitas** (angka desimal 0.0 - 1.0).
-2.  **Logika Database:** Backend menyimpan skor tersebut. Penentuan label dilakukan oleh Database/Backend dengan logika:
-    * `IF (Probability_Score > 0.50)` ➔ Set Label: **PRIORITY** 🔴
-    * `IF (Probability_Score <= 0.50)` ➔ Set Label: **NON-PRIORITY** ⚪
-
--- 
 
 ## 💻 Tutorial Penggunaan (Berdasarkan User Flow)
 
@@ -215,7 +40,7 @@ Gunakan akun berikut untuk masuk ke dalam sistem:
 #### B. Menu Utama & Navigasi
 Terdapat 3 jalur utama yang bisa dipilih user:
 
-**Menu 1: Dashboard (Analitik)**
+**Jalur 1: Dashboard (Analitik)**
 * **Aksi:** Klik menu "Dashboard".
 * **Fitur:** Anda hanya dapat **Melihat** visualisasi data.
 * **Konten:**
@@ -224,7 +49,7 @@ Terdapat 3 jalur utama yang bisa dipilih user:
     * **Campaign Chart:** Statistik keberhasilan kampanye.
     * **Customer Table (Preview):** Klik salah satu baris untuk melihat detail demografi & AI Insight.
 
-**Menu 2: Promotion (Sales Operation)**
+**Jalur 2: Promotion (Sales Operation)**
 * **Aksi:** Klik menu "Promotion".
 * **Fitur:**
     1.  **Customer Table:** Melihat daftar nasabah lengkap dengan Label Prioritas.
@@ -235,10 +60,25 @@ Terdapat 3 jalur utama yang bisa dipilih user:
         * *Edit Notes:* Ubah catatan.
         * *Remove Notes:* Hapus catatan.
 
-**Menu 3: Customer Entry (Input Data)**
+**Jalur 3: Customer Entry (Input Data)**
 * **Aksi:** Klik menu "Customer Entry".
 * **Fitur:** Form input data nasabah baru.
 * **Output:** Klik "Save New Customer" untuk menyimpan ke database.
+
+---
+
+## 🏗 Spesifikasi & Arsitektur Proyek
+
+LeadSight menggunakan arsitektur modern yang memisahkan tanggung jawab antara antarmuka, logika bisnis, data, dan kecerdasan buatan.
+
+### Diagram Logika Prioritas (PENTING)
+
+Sistem menggunakan alur hibrida antara ML dan Database untuk menentukan prioritas nasabah:
+
+1.  **Analisis ML:** Data nasabah dikirim ke Machine Learning. ML hanya mengembalikan **Skor Probabilitas** (angka desimal 0.0 - 1.0).
+2.  **Logika Database:** Backend menyimpan skor tersebut. Penentuan label dilakukan oleh Database/Backend dengan logika:
+    * `IF (Probability_Score > 0.50)` ➔ Set Label: **PRIORITY** 🔴
+    * `IF (Probability_Score <= 0.50)` ➔ Set Label: **NON-PRIORITY** ⚪
 
 ---
 
@@ -364,9 +204,20 @@ npm install
 npm run dev
 # Aplikasi berjalan di http://localhost:5173
 ```
+## 🛠 Instalasi & Setup Hasil Deployment BE dan AI
 
+LeadSight menggunakan struktur monorepo terintegrasi, sehingga seluruh service (Frontend, Backend API, ML Engine, Database) dapat dijalankan dari satu entry point yaitu melalui repository main project (LeadSight Repository).
+
+### 3. Setup Depedencies
+Buka terminal baru:
+```bash
+cd frontend
+npm install
+npm run dev
+# Aplikasi berjalan di http://localhost:5173
 ---
 
+---
 ## 🧪 Lampiran: Hasil Blackbox Testing
 
 Berikut adalah dokumentasi hasil pengujian fungsional (Blackbox Testing) yang dilakukan untuk memastikan semua fitur berjalan sesuai harapan sebelum rilis (Production).
