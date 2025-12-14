@@ -13,7 +13,8 @@
 4. [Dokumentasi Backend](#-leadsight--backend)
 5. [Dokumentasi Machine Learning](#-leadsight--machine-learning)
 6. [Instalasi Lokal](#-instalasi--setup-lokal)
-7. [Instalasi Hasil Deployment BE dan AI](#-instalasi--setup-hasil-deployment-be--ai)
+7. [Instalasi & Setup Hasil Deployment BE dan AI](#-instalasi--setup-hasil-deployment-be-dan-ai)
+8. [Lampiran Testing](#-lampiran-hasil-blackbox-testing)
 
 ---
 
@@ -215,7 +216,7 @@ cd frontend
 npm install
 npm run dev
 # Aplikasi berjalan di http://localhost:5173
----
+```
 
 ---
 ## 🧪 Lampiran: Hasil Blackbox Testing
