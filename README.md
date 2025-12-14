@@ -1,4 +1,4 @@
-![LeadSight Presentation (CAPSTONE ASAH) -  A25-CS086  (1)](https://github.com/user-attachments/assets/074a01c2-7252-4eae-b4a6-e917c266997b)
+![LeadSight Presentation (CAPSTONE ASAH) -  A25-CS086  (1)](https://github.com/user-attachments/assets/c1167c45-80dd-4f43-9c1c-0eec3c558991)
 
 [![Status: Pengembangan aktif](https://img.shields.io/badge/Status-Pengembangan_Aktif-green)](https://github.com/LeadSight/LeadSight) [![Desain:Figma](https://img.shields.io/badge/Desain-Figma-purple)](https://github.com/LeadSight/UI-UX) [![Frontend:React.js](https://img.shields.io/badge/Frontend-React.js-blue)](https://github.com/LeadSight/Frontend) [![Backend:Express.js](https://img.shields.io/badge/Backend-Express.js-blue)](https://github.com/LeadSight/Backend) [![AI Engine:Python](https://img.shields.io/badge/AI_Engine-Python-blue)](https://github.com/LeadSight/Machine-learning)
 
