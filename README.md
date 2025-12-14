@@ -7,9 +7,9 @@
 ---
 
 ## 📋 Daftar Isi
-1. [Tutorial Penggunaan (User Flow)](#-tutorial-penggunaan-berdasarkan-user-flow)
-2. [Petunjuk Setup Environment](#-Petunjuk-Setup-Environment)
-3. [Spesifikasi & Arsitektur](#-spesifikasi--arsitektur-proyek)
+1. [Petunjuk Setup Environment](#-Petunjuk-Setup-Environment)
+2. [Spesifikasi & Arsitektur](#-spesifikasi--arsitektur-proyek)
+3. [Tutorial Penggunaan (User Flow)](#-tutorial-penggunaan-berdasarkan-user-flow)
 4. [Dokumentasi Frontend](#-leadsight--frontend)
 5. [Dokumentasi Backend](#-leadsight--backend)
 6. [Dokumentasi Machine Learning](#-leadsight--machine-learning)
@@ -174,8 +174,9 @@ LeadSight siap di-deploy ke berbagai platform:
 ```bash
 npm i -g vercel
 vercel --prod
----
+```
 
+---
 ## 🏗 Spesifikasi & Arsitektur Proyek
 
 LeadSight menggunakan arsitektur modern yang memisahkan tanggung jawab antara antarmuka, logika bisnis, data, dan kecerdasan buatan.
