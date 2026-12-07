@@ -1,5 +1,13 @@
-const BASE_URL = 'https://backend-production-8bac.up.railway.app';
+const BASE_URL = import.meta.env.BASE_URL?.replace(/\/+$/, '');
 const ML_URL = 'https://machine-learning-production-a7ab.up.railway.app';
+
+function backendUrl(path) {
+  if (!BASE_URL) {
+    throw new Error('BASE_URL is not configured.');
+  }
+
+  return `${BASE_URL}${path}`;
+}
 
 async function fetchWithToken(url, token, options = {}) {
   return fetch(url, {
@@ -12,7 +20,7 @@ async function fetchWithToken(url, token, options = {}) {
 }
 
 async function login({ username, password }) {
-  const response = await fetch(`${BASE_URL}/auth/login`, {
+  const response = await fetch(backendUrl('/auth/login'), {
     method: 'POST',
     credentials: "include",
     headers: {
@@ -31,7 +39,7 @@ async function login({ username, password }) {
 }
 
 async function getUserLogged(token) {
-  const response = await fetchWithToken(`${BASE_URL}/private/users/me`, token);
+  const response = await fetchWithToken(backendUrl('/private/users/me'), token);
   const responseJson = await response.json();
 
   if (responseJson.status !== 'success') {
@@ -42,7 +50,7 @@ async function getUserLogged(token) {
 }
 
 async function refreshTokenRequest() {
-  const response = await fetch(`${BASE_URL}/auth/refresh`, {
+  const response = await fetch(backendUrl('/auth/refresh'), {
     method: "PUT",
     credentials: "include",
   });
@@ -51,7 +59,7 @@ async function refreshTokenRequest() {
 }
 
 async function logout() {
-  const response = await fetch(`${BASE_URL}/auth/logout`, {
+  const response = await fetch(backendUrl('/auth/logout'), {
     method: "POST",
     credentials: "include",
   });
@@ -65,7 +73,7 @@ async function logout() {
 }
 
 async function verifyUsername({ username }) {
-  const response = await fetch(`${BASE_URL}/auth/uname`, {
+  const response = await fetch(backendUrl('/auth/uname'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -82,7 +90,7 @@ async function verifyUsername({ username }) {
 }
 
 async function resetPassword({ username, password }) {
-  const response = await fetch(`${BASE_URL}/auth/reset`, {
+  const response = await fetch(backendUrl('/auth/reset'), {
     method: "PUT",
     headers: {
       'Content-Type': 'application/json',
@@ -120,7 +128,7 @@ async function getCustomers(token,
   }
 
   const response = await fetchWithToken(
-    `${BASE_URL}/private/customers?${params.toString()}`,
+    `${backendUrl('/private/customers')}?${params.toString()}`,
     token
   );
 
@@ -145,7 +153,7 @@ async function getCustomers(token,
 }
 
 async function addCustomer(token, payload) {
-  const response = await fetchWithToken(`${BASE_URL}/private/customers`, token, {
+  const response = await fetchWithToken(backendUrl('/private/customers'), token, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -172,7 +180,7 @@ async function getStatusColor(token, {key, value}) {
   params.append("value", value);
 
   const response = await fetchWithToken(
-    `${BASE_URL}/private/customers/status?${params.toString()}`,
+    `${backendUrl('/private/customers/status')}?${params.toString()}`,
     token
   );
 
@@ -187,7 +195,7 @@ async function getStatusColor(token, {key, value}) {
 }
 
 async function getDashboard(token) {
-  const response = await fetchWithToken(`${BASE_URL}/private/dashboard`, token);
+  const response = await fetchWithToken(backendUrl('/private/dashboard'), token);
   const responseJson = await response.json();
 
   if (responseJson.status !== 'success') {
@@ -199,7 +207,7 @@ async function getDashboard(token) {
 }
 
 async function addNote(token, { title, body, createdAt, customerId, sales }) {
-  const response = await fetchWithToken(`${BASE_URL}/private/notes`, token, {
+  const response = await fetchWithToken(backendUrl('/private/notes'), token, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -217,7 +225,7 @@ async function addNote(token, { title, body, createdAt, customerId, sales }) {
 }
 
 async function getNotes(token) {
-  const response = await fetchWithToken(`${BASE_URL}/private/notes`, token);
+  const response = await fetchWithToken(backendUrl('/private/notes'), token);
   const responseJson = await response.json();
 
   if (responseJson.status !== 'success') {
@@ -229,7 +237,7 @@ async function getNotes(token) {
 }
 
 async function editNote(token, id, { title, body }) {
-  const response = await fetchWithToken(`${BASE_URL}/private/notes/${id}`, token, {
+  const response = await fetchWithToken(backendUrl(`/private/notes/${id}`), token, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -247,7 +255,7 @@ async function editNote(token, id, { title, body }) {
 }
 
 async function deleteNote(token, id) {
-  const response = await fetchWithToken(`${BASE_URL}/private/notes/${id}`, token, {
+  const response = await fetchWithToken(backendUrl(`/private/notes/${id}`), token, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
@@ -318,7 +326,7 @@ async function calculateProbability(customer) {
 }
 
 async function updateCustomerProbability(token, { id, probability }) {
-  const response = await fetchWithToken(`${BASE_URL}/private/customers/probability/${id}`, token, {
+  const response = await fetchWithToken(backendUrl(`/private/customers/probability/${id}`), token, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -336,7 +344,7 @@ async function updateCustomerProbability(token, { id, probability }) {
 }
 
 async function getCustomerInsight(token, customer) {  
-  const response = await fetchWithToken(`${BASE_URL}/private/prompt`, token, {
+  const response = await fetchWithToken(backendUrl('/private/prompt'), token, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(customer),

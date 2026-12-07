@@ -30,24 +30,29 @@ function LoginPage() {
     async function onSubmitHandler(e) {
         e.preventDefault();        
 
-        const loginStat = await login({ username, password });
-        if (!loginStat.error) {
-            console.log("Login Successful");
+        try {
+            const loginStat = await login({ username, password });
+            if (!loginStat.error) {
+                console.log("Login Successful");
 
-            setError(null);
-            await loginUser(loginStat.data.accessToken);            
-            
-            // navigate to main dashboard after successful login
-            navigate('/dashboard');
-        } else {
-            // Show friendly reminder when credentials are wrong / not found
-            const msg = loginStat.message || 'Email or password not found';
-            // map backend generic messages to clearer reminder
-            if (/wrong|invalid|not found/i.test(msg)) {
-                setError('Please check your email or password, or use "Forgot Password to reset your account.');
+                setError(null);
+                await loginUser(loginStat.data.accessToken);
+
+                // navigate to main dashboard after successful login
+                navigate('/dashboard');
             } else {
-                setError(msg);
+                // Show friendly reminder when credentials are wrong / not found
+                const msg = loginStat.message || 'Email or password not found';
+                // map backend generic messages to clearer reminder
+                if (/wrong|invalid|not found/i.test(msg)) {
+                    setError('Please check your email or password, or use "Forgot Password to reset your account.');
+                } else {
+                    setError(msg);
+                }
             }
+        } catch (requestError) {
+            console.error("Login request failed", requestError);
+            setError("Unable to connect to the server. Please try again later.");
         }
     }
     
