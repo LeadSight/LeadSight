@@ -134,7 +134,11 @@ LeadSight menggunakan **PostgreSQL** (via Supabase).
 * **Tabel Utama:** `users`, `authentications`, `customers`, `notes`, `economic_indicators`.
 
 ### 3. Environment Variables
-Konfigurasi wajib untuk file `.env` (Backend):
+Untuk frontend lokal, buat `.env.local` dengan konfigurasi berikut. `BASE_URL` adalah alamat backend yang dibaca oleh proxy server, sedangkan aplikasi browser mengirim request ke `VITE_API_BASE_URL` pada origin yang sama.
+
+`.env.local` tidak di-commit. Di Vercel, atur `BASE_URL` ke alamat backend yang sama dan redeploy; `VITE_API_BASE_URL` dapat diatur ke `/api/backend` atau menggunakan nilai default. Request melalui proxy ini tidak memerlukan CORS lintas-origin di browser.
+
+Konfigurasi wajib untuk backend:
 
 ```env
 NODE_ENV=production

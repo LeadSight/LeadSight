@@ -1,12 +1,12 @@
-const BASE_URL = import.meta.env.BASE_URL?.replace(/\/+$/, '');
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/backend';
 const ML_URL = 'https://machine-learning-production-a7ab.up.railway.app';
 
 function backendUrl(path) {
   if (!BASE_URL) {
-    throw new Error('BASE_URL is not configured.');
+    throw new Error('VITE_API_BASE_URL is not configured.');
   }
 
-  return `${BASE_URL}${path}`;
+  return `${BASE_URL.replace(/\/+$/, '')}${path}`;
 }
 
 async function fetchWithToken(url, token, options = {}) {
